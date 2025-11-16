@@ -1,4 +1,3 @@
-// File: src/components/ErrorBoundary.jsx
 import React from 'react';
 import { FaExclamationTriangle, FaRedo } from 'react-icons/fa';
 
@@ -32,7 +31,7 @@ class ErrorBoundary extends React.Component {
             <FaExclamationTriangle className="text-red-500 text-6xl mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-gray-800 mb-4">Something went wrong</h2>
             <p className="text-gray-600 mb-6">
-              An unexpected error occurred. Please try refreshing the page or contact support if the problem persists.
+              An unexpected error occurred. Please try refreshing the page.
             </p>
             
             <div className="space-y-3">
@@ -52,13 +51,12 @@ class ErrorBoundary extends React.Component {
               </button>
             </div>
 
-            {process.env.NODE_ENV === 'development' && (
+            {process.env.NODE_ENV === 'development' && this.state.error && (
               <details className="mt-6 text-left">
                 <summary className="text-sm text-gray-500 cursor-pointer">Error Details</summary>
-                <pre className="text-xs bg-gray-100 p-2 rounded mt-2 overflow-auto">
-                  {this.state.error && this.state.error.toString()}
-                  <br />
-                  {this.state.errorInfo.componentStack}
+                <pre className="text-xs bg-gray-100 p-2 rounded mt-2 overflow-auto max-h-40">
+                  {this.state.error.toString()}
+                  {this.state.errorInfo && this.state.errorInfo.componentStack}
                 </pre>
               </details>
             )}

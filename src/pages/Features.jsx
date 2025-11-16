@@ -1,76 +1,86 @@
-// File: src/pages/Features.jsx (Fixed)
-import React from 'react';
-import { 
-  FaHandPaper, 
-  FaLaptop, 
-  FaRobot, 
-  FaVolumeUp, 
-  FaSun, 
-  FaMicrophone, 
-  FaArrowsAlt 
-} from 'react-icons/fa';
+// src/pages/Features.jsx
+import React from "react";
+import {
+  FaHandPaper,
+  FaArrowsAlt,
+  FaVolumeUp,
+  FaMicrophone,
+  FaLaptop,
+  FaRobot,
+} from "react-icons/fa";
 
 const features = [
   {
     id: 1,
     icon: <FaHandPaper className="text-6xl text-pink-500 mb-4" />,
     title: "Advanced Gesture Recognition",
-    description: "Precise hand tracking with 21 landmark points using MediaPipe. Supports multiple gestures simultaneously."
+    description:
+      "21-point hand tracking with highly accurate gesture detection using MediaPipe.",
   },
   {
     id: 2,
-    icon: <FaArrowsAlt className="text-6xl text-pink-500 mb-4" />, // Changed from FaDrag to FaArrowsAlt
-    title: "Drag & Drop Functionality",
-    description: "Intuitive drag and drop operations using pinch and hold gestures for seamless file management."
+    icon: <FaArrowsAlt className="text-6xl text-pink-500 mb-4" />,
+    title: "Drag & Drop Support",
+    description:
+      "Easily drag files, windows, or UI elements using intuitive pinch gestures.",
   },
   {
     id: 3,
     icon: <FaVolumeUp className="text-6xl text-pink-500 mb-4" />,
     title: "System Controls",
-    description: "Control volume, brightness, and media playback with simple hand gestures without touching hardware."
+    description:
+      "Control volume, brightness, and media playback with simple gestures.",
   },
   {
     id: 4,
     icon: <FaMicrophone className="text-6xl text-pink-500 mb-4" />,
     title: "Voice Assistant Integration",
-    description: "AI-powered voice commands for hands-free computer control and smart task automation."
+    description:
+      "AI-powered voice control for opening apps, managing system tasks, and more.",
   },
   {
     id: 5,
     icon: <FaLaptop className="text-6xl text-pink-500 mb-4" />,
     title: "Multi-Platform Support",
-    description: "Works seamlessly across Windows, macOS, and Linux with optimized performance for each OS."
+    description:
+      "Works smoothly on Windows, macOS, and Linux with optimized performance.",
   },
   {
     id: 6,
     icon: <FaRobot className="text-6xl text-pink-500 mb-4" />,
     title: "AI-Powered Precision",
-    description: "Advanced machine learning models ensure accurate gesture recognition in various lighting conditions."
-  }
+    description:
+      "Adaptive ML models ensure accuracy across different lighting environments.",
+  },
 ];
 
-const Features = () => {
+export default function Features() {
   return (
-    <section id="features" className="py-16 px-6 bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto text-center mb-12">
-        <h2 className="text-5xl font-extrabold mb-4 bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
+    <div className="min-h-screen bg-gray-900 text-white py-20 px-6">
+      <div className="max-w-7xl mx-auto text-center mb-20">
+        <h1 className="text-5xl font-extrabold mb-4 bg-gradient-to-r from-pink-500 to-purple-500 bg-clip-text text-transparent">
           Advanced Features
-        </h2>
-        <p className="text-xl max-w-3xl mx-auto text-gray-300">
-          Revolutionize your computer interaction with cutting-edge AI technology and intuitive controls
+        </h1>
+        <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+          Experience next-gen gesture and voice interaction powered by AI and
+          computer vision.
         </p>
       </div>
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        {features.map(({id, icon, title, description}) => (
-          <div key={id} className="p-8 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 bg-gray-800 hover:bg-gray-750 transform hover:-translate-y-2">
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl mx-auto">
+        {features.map(({ id, icon, title, description }) => (
+          <div
+            key={id}
+            className="p-10 bg-gray-800 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 hover:bg-gray-750 border border-gray-700/50"
+          >
             <div className="flex justify-center">{icon}</div>
-            <h3 className="text-2xl font-semibold mb-4 text-center">{title}</h3>
-            <p className="text-gray-300 text-center leading-relaxed">{description}</p>
+            <h3 className="text-2xl font-bold mb-3 mt-3 text-center">{title}</h3>
+            <p className="text-gray-300 text-center leading-relaxed">
+              {description}
+            </p>
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
-};
-
-export default Features;
+}

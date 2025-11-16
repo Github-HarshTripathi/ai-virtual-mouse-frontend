@@ -1,34 +1,50 @@
-// File: src/App.jsx - FIXED VERSION
-import React from 'react';
-import { Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import Home from './pages/Home';
-import VirtualMouse from './pages/VirtualMouse';
-import Features from './pages/Features';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import './App.css';
+// src/App.jsx (Single Page Version)
+import React from "react";
 
-function App() {
+import Navbar from "./components/Navbar.jsx";
+import Footer from "./components/Footer.jsx";
+
+import Home from "./pages/Home.jsx";
+import EnhancedVirtualMouse from "./pages/EnhancedVirtualMouse.jsx";
+import Features from "./pages/Features.jsx";
+import About from "./pages/About.jsx";
+import Contact from "./pages/Contact.jsx";
+
+const App = () => {
   return (
-    <div className="App min-h-screen flex flex-col bg-gray-50">
+    <div className="w-full min-h-screen bg-gray-950 overflow-x-hidden">
+
+      {/* Navbar */}
       <Navbar />
-      <main className="flex-grow">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/demo" element={<VirtualMouse />} />
-          <Route path="/virtual-mouse" element={<VirtualMouse />} />
-          <Route path="/features" element={<Features />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          {/* 404 fallback */}
-          <Route path="*" element={<VirtualMouse />} />
-        </Routes>
+
+      {/* ONE PAGE STACKED SECTIONS */}
+      <main className="pt-20">
+
+        <section id="home">
+          <Home />
+        </section>
+
+        <section id="demo">
+          <EnhancedVirtualMouse />
+        </section>
+
+        <section id="features">
+          <Features />
+        </section>
+
+        <section id="about">
+          <About />
+        </section>
+
+        <section id="contact">
+          <Contact />
+        </section>
+
       </main>
+
       <Footer />
     </div>
   );
-}
+};
 
 export default App;

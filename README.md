@@ -43,3 +43,9 @@ LETS GOOO -->
 🤟 Three fingers	Drag Mode	Index + middle + ring for dragging
 👍 Thumbs up	Special Action	Recognition confirmation
  -->
+
+
+
+
+
+<!-- HARSH TRIPATHI -->

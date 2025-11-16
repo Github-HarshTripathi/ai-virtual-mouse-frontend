@@ -1,9 +1,55 @@
-/* File: src/index.css - FINAL */
+/* src/index.css */
 
-/* Tailwind directives */
+/* Tailwind base imports */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Smooth scrolling for entire website */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden !important;
+}
+
+/* Hide scrollbar (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Hide scrollbar for Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/* Body reset for full-screen sections */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0f0f1a;
+  overflow-x: hidden !important;
+}
+
+/* Optional: Fix scroll jitter on animated sections */
+section {
+  scroll-margin-top: 80px; /* adjust for fixed navbar */
+}
+
+/* Improve text rendering */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent tapping highlight on mobile */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Useful z-index helpers */
+.z-1000 { z-index: 1000; }
+.z-9999 { z-index: 9999; }
+
 
 /* ===========================
    Custom styles and variables
